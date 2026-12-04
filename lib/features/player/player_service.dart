@@ -3,13 +3,13 @@ import 'package:just_audio/just_audio.dart';
 
 import '../library/library_store.dart';
 
-/// Плеер с очередью: фон и экран блокировки через audio_service, звук через just_audio.
+/// Player with a queue: background and lock screen via audio_service, audio via just_audio.
 class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
   final AudioPlayer _player = AudioPlayer();
 
-  /// Откуда играет очередь — название альбома для шапки плеера.
+  /// Where the queue plays from — the album title for the player header.
   String? sourceTitle;
-  String sourceLabel = 'Играет из альбома';
+  String sourceLabel = 'Playing from album';
 
   MusicAudioHandler() {
     _player.playbackEventStream.listen((_) => _publishState(), onError: (_) {});
@@ -23,7 +23,7 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
       if (item != null && duration != null && item.duration != duration) mediaItem.add(item.copyWith(duration: duration));
     });
     _player.processingStateStream.listen((state) async {
-      // Очередь доиграла: встаём на паузу в начале, а не висим в «completed».
+      // The queue finished: pause at the start instead of hanging in "completed".
       if (state == ProcessingState.completed) {
         await _player.pause();
         await _player.seek(Duration.zero, index: _player.effectiveIndices.firstOrNull ?? 0);
@@ -36,8 +36,8 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
   bool get shuffleEnabled => _player.shuffleModeEnabled;
   LoopMode get loopMode => _player.loopMode;
 
-  /// Заменяет очередь и начинает играть с [startIndex].
-  Future<void> playTracks(List<Track> tracks, {int startIndex = 0, bool shuffle = false, String? from, String label = 'Играет из альбома'}) async {
+  /// Replaces the queue and starts playing from [startIndex].
+  Future<void> playTracks(List<Track> tracks, {int startIndex = 0, bool shuffle = false, String? from, String label = 'Playing from album'}) async {
     if (tracks.isEmpty) return;
     final items = [
       for (final t in tracks)
@@ -56,7 +56,7 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
     await play();
   }
 
-  /// Убирает из очереди удалённые из библиотеки файлы.
+  /// Removes files deleted from the library from the queue.
   Future<void> removeFromQueue(Set<String> ids) async {
     final items = [...queue.value];
     for (var i = items.length - 1; i >= 0; i--) {
@@ -77,15 +77,15 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
     await _player.setShuffleModeEnabled(enable);
   }
 
-  /// Повтор по кругу: выкл → очередь → один трек.
+  /// Repeat cycle: off → queue → single track.
   Future<void> cycleRepeat() => _player.setLoopMode(switch (_player.loopMode) {
         LoopMode.off => LoopMode.all,
         LoopMode.all => LoopMode.one,
         LoopMode.one => LoopMode.off,
       });
 
-  // just_audio завершает play() только когда воспроизведение остановится,
-  // поэтому не ждём его: иначе всё, что идёт после «играть», зависнет до конца трека.
+  // just_audio completes play() only when playback stops,
+  // so we do not await it: otherwise everything after play would hang until the track ends.
   @override
   Future<void> play() async {
     _player.play().catchError((Object _) {});
@@ -101,7 +101,7 @@ class MusicAudioHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> skipToPrevious() async {
-    // Как в привычных плеерах: после трёх секунд «назад» перематывает в начало трека.
+    // As in familiar players: after three seconds, previous rewinds to the start of the track.
     if (_player.position > const Duration(seconds: 3) || !_player.hasPrevious) {
       await _player.seek(Duration.zero);
     } else {

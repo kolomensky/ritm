@@ -9,7 +9,7 @@ import 'library_store.dart';
 
 enum _View { albums, artists, tracks }
 
-/// Библиотека (design/Main): шапка, счётчики, чипы и три представления.
+/// Library (design/Main): header, counters, chips and three views.
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.store, required this.handler, required this.onImport});
   final LibraryStore store;
@@ -58,8 +58,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
             RitmHeader(children: [
               ClipRRect(borderRadius: BorderRadius.circular(9), child: Image.asset('assets/ritm-icon.png', width: 32, height: 32, fit: BoxFit.cover)),
               Expanded(child: Text('ritm', style: RitmText.unbounded(18, 24, letterSpacing: -.5))),
-              RitmCircleButton(icon: _searching ? Icons.close_rounded : Icons.search_rounded, label: _searching ? 'Закрыть поиск' : 'Поиск', onTap: store.isEmpty ? null : _toggleSearch),
-              RitmCircleButton(icon: Icons.add_rounded, iconSize: 24, label: 'Добавить музыку', onTap: store.busy ? null : widget.onImport),
+              RitmCircleButton(icon: _searching ? Icons.close_rounded : Icons.search_rounded, label: _searching ? 'Close search' : 'Search', onTap: store.isEmpty ? null : _toggleSearch),
+              RitmCircleButton(icon: Icons.add_rounded, iconSize: 24, label: 'Add music', onTap: store.busy ? null : widget.onImport),
             ]),
             if (_searching)
               Padding(
@@ -75,18 +75,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     textInputAction: TextInputAction.search,
                     cursorColor: RitmColors.orange,
                     style: RitmText.body,
-                    decoration: InputDecoration.collapsed(hintText: 'Трек, альбом или исполнитель', hintStyle: RitmText.body.copyWith(color: RitmColors.textMuted)),
+                    decoration: InputDecoration.collapsed(hintText: 'Track, album or artist', hintStyle: RitmText.body.copyWith(color: RitmColors.textMuted)),
                   ),
                 ),
               )
             else
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Твоя музыка', style: RitmText.display),
-                  const SizedBox(height: 6),
-                  Text(_summary(), style: RitmText.subtitle),
-                ]),
+                child: Align(alignment: Alignment.centerLeft, child: Text(_summary(), style: RitmText.subtitle)),
               ),
             if (store.busy) const Padding(padding: EdgeInsets.fromLTRB(20, 12, 20, 0), child: LinearProgressIndicator(minHeight: 2)),
             if (store.error != null) Padding(padding: const EdgeInsets.fromLTRB(20, 12, 20, 0), child: Text(store.error!, style: RitmText.caption.copyWith(color: RitmColors.orange))),
@@ -94,11 +90,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                 child: Row(children: [
-                  RitmChip(label: 'Альбомы', selected: _view == _View.albums, onTap: () => setState(() => _view = _View.albums)),
+                  RitmChip(label: 'Albums', selected: _view == _View.albums, onTap: () => setState(() => _view = _View.albums)),
                   const SizedBox(width: 8),
-                  RitmChip(label: 'Исполнители', selected: _view == _View.artists, onTap: () => setState(() => _view = _View.artists)),
+                  RitmChip(label: 'Artists', selected: _view == _View.artists, onTap: () => setState(() => _view = _View.artists)),
                   const SizedBox(width: 8),
-                  RitmChip(label: 'Треки', selected: _view == _View.tracks, onTap: () => setState(() => _view = _View.tracks)),
+                  RitmChip(label: 'Tracks', selected: _view == _View.tracks, onTap: () => setState(() => _view = _View.tracks)),
                 ]),
               ),
             Expanded(
@@ -117,10 +113,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
       );
 
   String _summary() => store.isEmpty
-      ? 'Пока пусто'
-      : '${plural(store.tracks.length, 'трек', 'трека', 'треков')} · ${plural(store.albums.length, 'альбом', 'альбома', 'альбомов')} · ${formatBytes(store.totalBytes)} на iPhone';
+      ? 'Nothing here yet'
+      : '${plural(store.tracks.length, 'track')} · ${plural(store.albums.length, 'album')} · ${formatBytes(store.totalBytes)} on iPhone';
 
-  Widget _nothingFound() => Center(child: Padding(padding: const EdgeInsets.all(32), child: Text('Ничего не нашлось', style: RitmText.subtitle)));
+  Widget _nothingFound() => Center(child: Padding(padding: const EdgeInsets.all(32), child: Text('Nothing found', style: RitmText.subtitle)));
 
   Widget _albums(String q) {
     final sections = <MapEntry<String, List<Album>>>[];
@@ -136,7 +132,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
             Expanded(child: Text(section.key, maxLines: 1, overflow: TextOverflow.ellipsis, style: RitmText.title)),
             const SizedBox(width: 8),
-            Text(plural(section.value.length, 'альбом', 'альбома', 'альбомов'), style: RitmText.onest(13, 16, FontWeight.w400, color: RitmColors.textMuted)),
+            Text(plural(section.value.length, 'album'), style: RitmText.onest(13, 16, FontWeight.w400, color: RitmColors.textMuted)),
           ]),
         ),
         SizedBox(
@@ -175,7 +171,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: RitmText.body),
                   const SizedBox(height: 2),
-                  Text('${plural(albums.length, 'альбом', 'альбома', 'альбомов')} · ${plural(tracks, 'трек', 'трека', 'треков')}', style: RitmText.caption),
+                  Text('${plural(albums.length, 'album')} · ${plural(tracks, 'track')}', style: RitmText.caption),
                 ]),
               ),
               const SizedBox(width: RitmSpace.tap, child: Icon(Icons.chevron_right_rounded, size: 22, color: RitmColors.textMuted)),
@@ -198,7 +194,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           final track = tracks[i];
           final active = track.id == current.data?.id;
           return InkWell(
-            onTap: () => widget.handler.playTracks(tracks, startIndex: i, from: q.isEmpty ? 'Все треки' : 'Поиск: ${_query.text.trim()}', label: 'Играет из библиотеки'),
+            onTap: () => widget.handler.playTracks(tracks, startIndex: i, from: q.isEmpty ? 'All tracks' : 'Search: ${_query.text.trim()}', label: 'Playing from library'),
             child: Container(
               height: 60,
               decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: RitmColors.hairline))),
@@ -235,11 +231,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
               child: const Icon(Icons.album_outlined, size: 34, color: RitmColors.orange),
             ),
             const SizedBox(height: 20),
-            Text('Здесь будет твоя музыка', textAlign: TextAlign.center, style: RitmText.title),
+            Text('Your music will live here', textAlign: TextAlign.center, style: RitmText.title),
             const SizedBox(height: 8),
-            Text('Выбери файлы на iPhone или в iCloud Drive. Обложки и названия альбомов ritm возьмёт из тегов.', textAlign: TextAlign.center, style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
+            Text('Pick files on your iPhone or in iCloud Drive. ritm takes cover art and album titles from the tags.', textAlign: TextAlign.center, style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
             const SizedBox(height: 24),
-            SizedBox(width: 260, child: RitmPillButton(label: 'Добавить из «Файлов»', primary: true, onTap: store.busy ? null : widget.onImport)),
+            SizedBox(width: 260, child: RitmPillButton(label: 'Add from Files', primary: true, onTap: store.busy ? null : widget.onImport)),
           ]),
         ),
       );
@@ -262,13 +258,13 @@ class _AlbumCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(album.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: RitmText.label),
             const SizedBox(height: 2),
-            Text([if (album.year != null) '${album.year}', plural(album.tracks.length, 'трек', 'трека', 'треков')].join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: RitmText.caption),
+            Text([if (album.year != null) '${album.year}', plural(album.tracks.length, 'track')].join(' · '), maxLines: 1, overflow: TextOverflow.ellipsis, style: RitmText.caption),
           ]),
         ),
       );
 }
 
-/// Альбомы одного исполнителя — сеткой в две колонки.
+/// Albums by one artist — in a two-column grid.
 class _ArtistScreen extends StatelessWidget {
   const _ArtistScreen({required this.artist, required this.store, required this.handler});
   final String artist;
@@ -287,14 +283,14 @@ class _ArtistScreen extends StatelessWidget {
           }
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             RitmHeader(children: [
-              RitmCircleButton(icon: Icons.chevron_left_rounded, iconSize: 26, label: 'Назад в библиотеку', onTap: () => Navigator.of(context).maybePop()),
+              RitmCircleButton(icon: Icons.chevron_left_rounded, iconSize: 26, label: 'Back to library', onTap: () => Navigator.of(context).maybePop()),
             ]),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(artist, maxLines: 2, overflow: TextOverflow.ellipsis, style: RitmText.display),
                 const SizedBox(height: 6),
-                Text(plural(albums.length, 'альбом', 'альбома', 'альбомов'), style: RitmText.subtitle),
+                Text(plural(albums.length, 'album'), style: RitmText.subtitle),
               ]),
             ),
             Expanded(
@@ -317,5 +313,5 @@ class _ArtistScreen extends StatelessWidget {
       );
 }
 
-/// Страница внутри вкладки: свой фон, чтобы при переходе не просвечивал предыдущий экран.
+/// Page inside a tab: its own background so the previous screen does not show through during the transition.
 Route<T> ritmPage<T>(WidgetBuilder builder) => MaterialPageRoute<T>(builder: (context) => Material(color: RitmColors.canvas, child: builder(context)));

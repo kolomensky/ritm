@@ -7,7 +7,7 @@ import '../../design/ritm_widgets.dart';
 import '../library/library_store.dart';
 import 'player_service.dart';
 
-/// Полноэкранный плеер (design/Player).
+/// Full-screen player (design/Player).
 class PlayerScreen extends StatelessWidget {
   const PlayerScreen({super.key, required this.handler, required this.store});
   final MusicAudioHandler handler;
@@ -32,7 +32,7 @@ class PlayerScreen extends StatelessWidget {
           builder: (context, snapshot) {
             final item = snapshot.data;
             if (item == null) {
-              // Очередь опустела (например, удалили играющий альбом) — закрываемся.
+              // The queue is empty (e.g. the playing album was deleted) — close.
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (context.mounted) Navigator.of(context).maybePop();
               });
@@ -41,14 +41,14 @@ class PlayerScreen extends StatelessWidget {
             final track = store.trackById(item.id);
             final bottom = MediaQuery.paddingOf(context).bottom;
             return GestureDetector(
-              // Свайп вниз сворачивает плеер.
+              // Swiping down collapses the player.
               onVerticalDragEnd: (d) {
                 if ((d.primaryVelocity ?? 0) > 300) Navigator.of(context).maybePop();
               },
               behavior: HitTestBehavior.opaque,
               child: Column(children: [
                 RitmHeader(spacing: 12, children: [
-                  RitmCircleButton(icon: Icons.keyboard_arrow_down_rounded, iconSize: 26, label: 'Свернуть плеер', onTap: () => Navigator.of(context).maybePop()),
+                  RitmCircleButton(icon: Icons.keyboard_arrow_down_rounded, iconSize: 26, label: 'Collapse player', onTap: () => Navigator.of(context).maybePop()),
                   Expanded(
                     child: Column(children: [
                       Text(handler.sourceLabel.toUpperCase(), style: RitmText.onest(11, 14, FontWeight.w600, color: RitmColors.textMuted, letterSpacing: .8)),
@@ -89,15 +89,15 @@ class PlayerScreen extends StatelessWidget {
                       final shuffle = handler.shuffleEnabled;
                       final loop = handler.loopMode;
                       return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                        RitmCircleButton(icon: Icons.shuffle_rounded, iconSize: 22, filled: false, label: shuffle ? 'Вперемешку: включено' : 'Вперемешку', color: shuffle ? RitmColors.orange : RitmColors.textMuted, onTap: handler.toggleShuffle),
-                        RitmCircleButton(icon: Icons.skip_previous_rounded, iconSize: 36, size: 56, filled: false, label: 'Предыдущий трек', onTap: handler.skipToPrevious),
+                        RitmCircleButton(icon: Icons.shuffle_rounded, iconSize: 22, filled: false, label: shuffle ? 'Shuffle: on' : 'Shuffle', color: shuffle ? RitmColors.orange : RitmColors.textMuted, onTap: handler.toggleShuffle),
+                        RitmCircleButton(icon: Icons.skip_previous_rounded, iconSize: 36, size: 56, filled: false, label: 'Previous track', onTap: handler.skipToPrevious),
                         RitmPlayButton(playing: playing, size: 76, onTap: playing ? handler.pause : handler.play),
-                        RitmCircleButton(icon: Icons.skip_next_rounded, iconSize: 36, size: 56, filled: false, label: 'Следующий трек', onTap: handler.skipToNext),
+                        RitmCircleButton(icon: Icons.skip_next_rounded, iconSize: 36, size: 56, filled: false, label: 'Next track', onTap: handler.skipToNext),
                         RitmCircleButton(
                           icon: loop == LoopMode.one ? Icons.repeat_one_rounded : Icons.repeat_rounded,
                           iconSize: 22,
                           filled: false,
-                          label: switch (loop) { LoopMode.off => 'Повтор', LoopMode.all => 'Повтор очереди', LoopMode.one => 'Повтор трека' },
+                          label: switch (loop) { LoopMode.off => 'Repeat', LoopMode.all => 'Repeat queue', LoopMode.one => 'Repeat track' },
                           color: loop == LoopMode.off ? RitmColors.textMuted : RitmColors.orange,
                           onTap: handler.cycleRepeat,
                         ),
@@ -114,11 +114,11 @@ class PlayerScreen extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           decoration: const ShapeDecoration(shape: StadiumBorder(), color: RitmColors.surface),
-                          child: Text('${track?.format ?? item.extras?['format'] ?? 'AUDIO'} · на iPhone', style: RitmText.onest(12, 16, FontWeight.w600, color: RitmColors.textMuted, letterSpacing: .4)),
+                          child: Text('${track?.format ?? item.extras?['format'] ?? 'AUDIO'} · on iPhone', style: RitmText.onest(12, 16, FontWeight.w600, color: RitmColors.textMuted, letterSpacing: .4)),
                         ),
                       ),
                     ),
-                    RitmCircleButton(icon: Icons.queue_music_rounded, iconSize: 22, filled: false, label: 'Очередь', color: RitmColors.textMuted, onTap: () => _showQueue(context)),
+                    RitmCircleButton(icon: Icons.queue_music_rounded, iconSize: 22, filled: false, label: 'Queue', color: RitmColors.textMuted, onTap: () => _showQueue(context)),
                   ]),
                 ),
               ]),
@@ -145,8 +145,8 @@ class PlayerScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
                   child: Row(children: [
-                    Expanded(child: Text('Очередь', style: RitmText.title)),
-                    Text(plural(items.length, 'трек', 'трека', 'треков'), style: RitmText.caption),
+                    Expanded(child: Text('Queue', style: RitmText.title)),
+                    Text(plural(items.length, 'track'), style: RitmText.caption),
                   ]),
                 ),
                 Expanded(
@@ -185,7 +185,7 @@ class PlayerScreen extends StatelessWidget {
       );
 }
 
-/// Полоса перемотки: трек 4, градиент прогресса, белый бегунок 14, зона касания 44.
+/// Seek bar: track 4, progress gradient, white thumb 14, tap target 44.
 class _SeekBar extends StatefulWidget {
   const _SeekBar({required this.handler, required this.duration});
   final MusicAudioHandler handler;
@@ -196,7 +196,7 @@ class _SeekBar extends StatefulWidget {
 }
 
 class _SeekBarState extends State<_SeekBar> {
-  double? _drag; // 0..1, пока палец на полосе
+  double? _drag; // 0..1 while the finger is on the bar
 
   @override
   Widget build(BuildContext context) => StreamBuilder<Duration>(
@@ -220,7 +220,7 @@ class _SeekBarState extends State<_SeekBar> {
 
               return Semantics(
                 slider: true,
-                label: 'Перемотка',
+                label: 'Seek',
                 value: formatDuration(shown),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

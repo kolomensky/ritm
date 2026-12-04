@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../design/ritm_theme.dart';
 import '../../design/ritm_widgets.dart';
 
-/// Диск (design/Disk). Список папок и скачивание появятся вместе с входом через Яндекс;
-/// до тех пор экран объясняет, что будет, и предлагает рабочий путь — «Файлы».
+/// Disk (design/Disk). The folder list and downloads arrive together with Yandex sign-in;
+/// until then the screen explains what is coming and offers the working path — Files.
 class DiskScreen extends StatelessWidget {
   const DiskScreen({super.key, required this.onImport, required this.importing});
   final VoidCallback onImport;
@@ -13,11 +13,11 @@ class DiskScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         RitmHeader(children: [
-          Expanded(child: SizedBox(height: RitmSpace.tap, child: Align(alignment: Alignment.centerLeft, child: Text('Диск', style: RitmText.display)))),
+          Expanded(child: SizedBox(height: RitmSpace.tap, child: Align(alignment: Alignment.centerLeft, child: Text('Disk', style: RitmText.display)))),
         ]),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-          child: Text('Яндекс Диск ещё не подключён', style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
+          child: Text('Yandex Disk is not connected yet', style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
         ),
         Container(
           margin: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -34,16 +34,16 @@ class DiskScreen extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Подключение скоро появится', style: RitmText.label),
+                  Text('Connection is coming soon', style: RitmText.label),
                   const SizedBox(height: 2),
-                  Text('Здесь будут папки с диска и скачивание на iPhone', style: RitmText.caption),
+                  Text('Disk folders and downloads to iPhone will appear here', style: RitmText.caption),
                 ]),
               ),
             ]),
             const SizedBox(height: 16),
-            Text('Пока музыку можно добавить из приложения «Файлы» — в том числе из папки Яндекс Диска, если он установлен на iPhone.', style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
+            Text('For now you can add music from the Files app — including the Yandex Disk folder if it is installed on your iPhone.', style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
             const SizedBox(height: 16),
-            RitmPillButton(label: 'Добавить из «Файлов»', primary: true, onTap: importing ? null : onImport),
+            RitmPillButton(label: 'Add from Files', primary: true, onTap: importing ? null : onImport),
           ]),
         ),
       ]);

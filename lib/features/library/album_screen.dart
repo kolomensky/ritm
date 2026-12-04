@@ -6,7 +6,7 @@ import '../../design/ritm_widgets.dart';
 import '../player/player_service.dart';
 import 'library_store.dart';
 
-/// Экран альбома (design/Album).
+/// Album screen (design/Album).
 class AlbumScreen extends StatelessWidget {
   const AlbumScreen({super.key, required this.albumKey, required this.store, required this.handler});
   final String albumKey;
@@ -19,7 +19,7 @@ class AlbumScreen extends StatelessWidget {
         builder: (context, _) {
           final album = store.albumByKey(albumKey);
           if (album == null) {
-            // Альбом удалили целиком — возвращаемся в библиотеку.
+            // The whole album was deleted — go back to the library.
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (context.mounted) Navigator.of(context).maybePop();
             });
@@ -29,14 +29,14 @@ class AlbumScreen extends StatelessWidget {
           final meta = [
             album.artist,
             if (album.year != null) '${album.year}',
-            plural(album.tracks.length, 'трек', 'трека', 'треков'),
-            if (minutes > 0) '$minutes мин',
+            plural(album.tracks.length, 'track'),
+            if (minutes > 0) '$minutes min',
           ].join(' · ');
           return Column(children: [
             RitmHeader(children: [
-              RitmCircleButton(icon: Icons.chevron_left_rounded, iconSize: 26, label: 'Назад в библиотеку', onTap: () => Navigator.of(context).maybePop()),
+              RitmCircleButton(icon: Icons.chevron_left_rounded, iconSize: 26, label: 'Back to library', onTap: () => Navigator.of(context).maybePop()),
               const Spacer(),
-              RitmCircleButton(icon: Icons.more_horiz_rounded, label: 'Действия с альбомом', onTap: () => _albumActions(context, album)),
+              RitmCircleButton(icon: Icons.more_horiz_rounded, label: 'Album actions', onTap: () => _albumActions(context, album)),
             ]),
             Expanded(
               child: StreamBuilder<MediaItem?>(
@@ -55,9 +55,9 @@ class AlbumScreen extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                     child: Row(children: [
-                      Expanded(child: RitmPillButton(label: 'Слушать', icon: Icons.play_arrow_rounded, primary: true, onTap: () => _play(album, 0))),
+                      Expanded(child: RitmPillButton(label: 'Play', icon: Icons.play_arrow_rounded, primary: true, onTap: () => _play(album, 0))),
                       const SizedBox(width: 12),
-                      Expanded(child: RitmPillButton(label: 'Вперемешку', icon: Icons.shuffle_rounded, onTap: () => handler.playTracks(album.tracks, shuffle: true, from: album.title))),
+                      Expanded(child: RitmPillButton(label: 'Shuffle', icon: Icons.shuffle_rounded, onTap: () => handler.playTracks(album.tracks, shuffle: true, from: album.title))),
                     ]),
                   ),
                   for (var i = 0; i < album.tracks.length; i++) _row(context, album, i, album.tracks[i].id == current.data?.id),
@@ -87,19 +87,19 @@ class AlbumScreen extends StatelessWidget {
             const SizedBox(width: 12),
             Text(formatDuration(track.duration!), style: RitmText.onest(13, 16, FontWeight.w400, color: RitmColors.textMuted, tabular: true)),
           ],
-          RitmCircleButton(icon: Icons.more_horiz_rounded, iconSize: 18, filled: false, color: RitmColors.textMuted, label: 'Действия с треком', onTap: () => _trackActions(context, track)),
+          RitmCircleButton(icon: Icons.more_horiz_rounded, iconSize: 18, filled: false, color: RitmColors.textMuted, label: 'Track actions', onTap: () => _trackActions(context, track)),
         ]),
       ),
     );
   }
 
-  void _trackActions(BuildContext context, Track track) => showRitmActions(context, title: track.title, subtitle: '${track.format} · ${formatBytes(track.sizeBytes)} · на iPhone', actions: [
-        RitmAction(Icons.delete_outline_rounded, 'Удалить с iPhone', destructive: true, () => _delete([track])),
+  void _trackActions(BuildContext context, Track track) => showRitmActions(context, title: track.title, subtitle: '${track.format} · ${formatBytes(track.sizeBytes)} · on iPhone', actions: [
+        RitmAction(Icons.delete_outline_rounded, 'Delete from iPhone', destructive: true, () => _delete([track])),
       ]);
 
-  void _albumActions(BuildContext context, Album album) => showRitmActions(context, title: album.title, subtitle: '${plural(album.tracks.length, 'трек', 'трека', 'треков')} · ${formatBytes(album.tracks.fold(0, (s, t) => s + t.sizeBytes))}', actions: [
-        RitmAction(Icons.delete_outline_rounded, 'Удалить альбом с iPhone', destructive: true, () async {
-          final ok = await confirmRitm(context, title: 'Удалить альбом?', message: '«${album.title}» и ${plural(album.tracks.length, 'файл', 'файла', 'файлов')} будут удалены с iPhone. Вернуть их можно только повторным импортом.', action: 'Удалить');
+  void _albumActions(BuildContext context, Album album) => showRitmActions(context, title: album.title, subtitle: '${plural(album.tracks.length, 'track')} · ${formatBytes(album.tracks.fold(0, (s, t) => s + t.sizeBytes))}', actions: [
+        RitmAction(Icons.delete_outline_rounded, 'Delete album from iPhone', destructive: true, () async {
+          final ok = await confirmRitm(context, title: 'Delete album?', message: '"${album.title}" and ${plural(album.tracks.length, 'file')} will be deleted from iPhone. You can only get them back by importing again.', action: 'Delete');
           if (ok) await _delete(album.tracks);
         }),
       ]);
@@ -119,7 +119,7 @@ class RitmAction {
   final bool destructive;
 }
 
-/// Нижний лист с действиями над треком или альбомом.
+/// Bottom sheet with actions for a track or an album.
 void showRitmActions(BuildContext context, {required String title, String? subtitle, required List<RitmAction> actions}) {
   showModalBottomSheet<void>(
     context: context,
@@ -170,7 +170,7 @@ Future<bool> confirmRitm(BuildContext context, {required String title, required 
           Text(message, style: RitmText.onest(14, 20, FontWeight.w400, color: RitmColors.textMuted)),
           const SizedBox(height: 20),
           Row(children: [
-            Expanded(child: RitmPillButton(label: 'Отмена', onTap: () => Navigator.of(dialog).pop(false))),
+            Expanded(child: RitmPillButton(label: 'Cancel', onTap: () => Navigator.of(dialog).pop(false))),
             const SizedBox(width: 12),
             Expanded(child: RitmPillButton(label: action, primary: true, onTap: () => Navigator.of(dialog).pop(true))),
           ]),

@@ -11,8 +11,8 @@ import 'features/player/mini_player.dart';
 import 'features/player/player_screen.dart';
 import 'features/player/player_service.dart';
 
-class MusicOneApp extends StatelessWidget {
-  const MusicOneApp({super.key, required this.handler});
+class RitmApp extends StatelessWidget {
+  const RitmApp({super.key, required this.handler});
   final MusicAudioHandler handler;
 
   @override
@@ -24,8 +24,8 @@ class MusicOneApp extends StatelessWidget {
       );
 }
 
-/// Каркас: три вкладки, мини-плеер и нижняя навигация. У библиотеки свой Navigator,
-/// чтобы экран альбома открывался внутри вкладки и не прятал мини-плеер.
+/// Shell: three tabs, the mini player and the bottom navigation. The library has its own Navigator
+/// so the album screen opens inside the tab and does not hide the mini player.
 class RitmShell extends StatefulWidget {
   const RitmShell({super.key, required this.handler});
   final MusicAudioHandler handler;
@@ -59,7 +59,7 @@ class _RitmShellState extends State<RitmShell> {
     } else if (added > 0) {
       _libraryNav.currentState?.popUntil((route) => route.isFirst);
       setState(() => _tab = 0);
-      _toast('${added == 1 ? 'Добавлен' : 'Добавлено'} ${plural(added, 'файл', 'файла', 'файлов')}');
+      _toast('Added ${plural(added, 'file')}');
     }
   }
 
@@ -69,7 +69,7 @@ class _RitmShellState extends State<RitmShell> {
 
   void _selectTab(int index) {
     if (index == _tab && index == 0) {
-      // Повторный тап по «Библиотеке» возвращает к её корню.
+      // Tapping Library again returns to its root.
       _libraryNav.currentState?.popUntil((route) => route.isFirst);
     }
     setState(() => _tab = index);
@@ -92,7 +92,7 @@ class _RitmShellState extends State<RitmShell> {
                     onGenerateRoute: (_) => ritmPage((_) => LibraryScreen(store: _store, handler: widget.handler, onImport: _import)),
                   ),
                   DiskScreen(onImport: _import, importing: _store.busy),
-                  AuthScreen(onImport: _import, importing: _store.busy, onConnectDisk: () => _toast('Вход через Яндекс появится в следующей версии')),
+                  AuthScreen(onImport: _import, importing: _store.busy, onConnectDisk: () => _toast('Yandex sign-in is coming in the next version')),
                 ]),
               ),
               MiniPlayer(handler: widget.handler, store: _store, onOpen: () => Navigator.of(context).push(PlayerScreen.route(widget.handler, _store))),
@@ -109,9 +109,9 @@ class _BottomNav extends StatelessWidget {
   final ValueChanged<int> onSelect;
 
   static const _items = [
-    (Icons.library_music_outlined, 'Библиотека'),
-    (Icons.cloud_outlined, 'Диск'),
-    (Icons.person_outline_rounded, 'Профиль'),
+    (Icons.library_music_outlined, 'Library'),
+    (Icons.cloud_outlined, 'Disk'),
+    (Icons.person_outline_rounded, 'Profile'),
   ];
 
   @override

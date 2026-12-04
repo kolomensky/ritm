@@ -6,7 +6,7 @@ import '../../design/ritm_widgets.dart';
 import '../library/library_store.dart';
 import 'player_service.dart';
 
-/// Мини-плеер над нижней навигацией. Скрыт, пока ничего не выбрано.
+/// Mini player above the bottom navigation. Hidden until something is selected.
 class MiniPlayer extends StatelessWidget {
   const MiniPlayer({super.key, required this.handler, required this.store, required this.onOpen});
   final MusicAudioHandler handler;
@@ -23,7 +23,7 @@ class MiniPlayer extends StatelessWidget {
           final track = store.trackById(item.id);
           return Semantics(
             button: true,
-            label: 'Открыть плеер',
+            label: 'Open player',
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onOpen,

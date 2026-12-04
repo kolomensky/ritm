@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ritm — диск</title>
+<title>ritm — disk</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,26 +18,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div style="width: 390px; height: 844px; box-sizing: border-box; background: #100D10; color: #F7F2F4; font-family: Onest, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
 <header style="padding: 60px 20px 0 20px; display: flex; align-items: center; gap: 10px">
-<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 44px; letter-spacing: -0.8px; flex-grow: 1">Диск</h1>
-<button aria-label="Поиск по диску" style="width: 44px; height: 44px; border-radius: 999px; background: #1B171B; display: flex; align-items: center; justify-content: center">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 44px; letter-spacing: -0.8px; flex-grow: 1">Disk</h1>
+<button aria-label="Search the disk" style="width: 44px; height: 44px; border-radius: 999px; background: #1B171B; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F2F4" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
 </button>
 </header>
 
 <div style="padding: 8px 20px 0 20px; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #AAA1A6">
-<a href="Disk.dc.html">Диск</a>
+<a href="Disk.dc.html">Disk</a>
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AAA1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-<a href="Disk.dc.html">Музыка</a>
+<a href="Disk.dc.html">Music</a>
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#AAA1A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-<div style="color: #F7F2F4; font-weight: 600">Северный ветер</div>
+<div style="color: #F7F2F4; font-weight: 600">North Wind</div>
 </div>
 
 <div style="margin: 16px 20px 0 20px; padding: 14px 16px; border-radius: 18px; background: #1B171B; display: flex; align-items: center; gap: 12px">
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 14px; line-height: 18px; font-weight: 600">Скачивается 1 из 3</div>
-<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">Файлы сохраняются на iPhone и играют без сети</div>
+<div style="font-size: 14px; line-height: 18px; font-weight: 600">Downloading 1 of 3</div>
+<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">Files are saved to your iPhone and play offline</div>
 </div>
-<button style="height: 36px; padding: 0 14px; border-radius: 999px; background: #282127; font-size: 13px; font-weight: 600">Пауза</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 999px; background: #282127; font-size: 13px; font-weight: 600">Pause</button>
 </div>
 
 <main style="flex-grow: 1; min-height: 0; overflow: hidden; padding: 8px 8px 0 20px; display: flex; flex-direction: column">
@@ -61,18 +61,18 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 </sc-if>
 <sc-if value="{{ r.isRemote }}" hint-placeholder-val="{{ true }}">
-<button aria-label="Скачать на iPhone" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<button aria-label="Download to iPhone" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F7F2F4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
 </button>
 </sc-if>
 <sc-if value="{{ r.isLoading }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Отменить загрузку" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<button aria-label="Cancel download" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#282127" stroke-width="3"/><path d="M13 3a10 10 0 0 1 9.500 13" stroke="#FF7818" stroke-width="3" stroke-linecap="round"/><rect x="10" y="10" width="6" height="6" rx="1.500" fill="#F7F2F4"/></svg>
 </button>
 </sc-if>
 <sc-if value="{{ r.isSaved }}" hint-placeholder-val="{{ false }}">
 <div style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
-<svg role="img" aria-label="Сохранено на iPhone" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#FF7818"/><path d="M8 12.500l2.800 2.800L16 9.500" stroke="#1A0508" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg role="img" aria-label="Saved to iPhone" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#FF7818"/><path d="M8 12.500l2.800 2.800L16 9.500" stroke="#1A0508" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
 </sc-if>
 </div>
@@ -84,27 +84,27 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div style="position: absolute; width: 32px; height: 32px; border-radius: 999px; left: 20px; top: 18px; background: #F2C14E"></div>
 </div>
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 14px; line-height: 18px; font-weight: 600">Последний вагон</div>
-<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">Северный ветер</div>
+<div style="font-size: 14px; line-height: 18px; font-weight: 600">Last Car</div>
+<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">North Wind</div>
 </div>
 <div style="width: 44px; height: 44px; border-radius: 999px; background: linear-gradient(135deg, #FF174F, #FF3D30 55%, #FF7818); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-<svg role="img" aria-label="Пауза" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><rect x="6" y="5" width="4" height="14" rx="1.500"/><rect x="14" y="5" width="4" height="14" rx="1.500"/></svg>
+<svg role="img" aria-label="Pause" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><rect x="6" y="5" width="4" height="14" rx="1.500"/><rect x="14" y="5" width="4" height="14" rx="1.500"/></svg>
 </div>
 <div style="position: absolute; left: 0; bottom: 0; height: 2px; width: 38%; background: #FF3D30"></div>
 </a>
 
-<nav aria-label="Разделы" style="height: 76px; box-sizing: border-box; padding: 8px 24px 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<nav aria-label="Sections" style="height: 76px; box-sizing: border-box; padding: 8px 24px 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #AAA1A6; font-size: 11px; font-weight: 500">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>
-Библиотека
+Library
 </a>
 <a href="Disk.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FF7818; font-size: 11px; font-weight: 600">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.970A6 6 0 0 1 18 9.500a4.250 4.250 0 0 1 0 8.500H7z"/></svg>
-Диск
+Disk
 </a>
 <a href="Auth.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #AAA1A6; font-size: 11px; font-weight: 500">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.500-3.500 4.500-5 8-5s6.500 1.500 8 5"/></svg>
-Профиль
+Profile
 </a>
 </nav>
 </div>
@@ -113,13 +113,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 class Component extends DCLogic {
 renderVals() {
 const src = [
-['folder', 'Ночной трамвай', '11 файлов'],
-['folder', 'Письма с севера', '9 файлов'],
-['saved', 'Последний вагон.flac', 'FLAC · 38 МБ · на iPhone'],
-['loading', 'Кольцевая.flac', 'Скачивается · 14 из 27 МБ'],
-['remote', 'Провода.mp3', 'MP3 · 7 МБ'],
-['remote', 'Депо.mp3', 'MP3 · 9 МБ'],
-['remote', 'Тихий час (live).m4a', 'ALAC · 31 МБ']
+['folder', 'Night Tram', '11 files'],
+['folder', 'Letters from the North', '9 files'],
+['saved', 'Last Car.flac', 'FLAC · 38 MB · on iPhone'],
+['loading', 'Circle Line.flac', 'Downloading · 14 of 27 MB'],
+['remote', 'Wires.mp3', 'MP3 · 7 MB'],
+['remote', 'Depot.mp3', 'MP3 · 9 MB'],
+['remote', 'Quiet Hour (live).m4a', 'ALAC · 31 MB']
 ];
 return {
 rows: src.map((r) => ({
