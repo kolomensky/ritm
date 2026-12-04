@@ -14,5 +14,5 @@ Future<void> main() async {
     builder: MusicAudioHandler.new,
     config: const AudioServiceConfig(),
   );
-  runApp(MusicOneApp(handler: handler));
+  runApp(RitmApp(handler: handler));
 }

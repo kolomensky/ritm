@@ -1,20 +1,20 @@
 {
   "v": 3,
   "createdOnFiles": {"v": 1, "at": "2026-12-04T12:05:56Z"},
-  "title": "ritm — экраны приложения",
+  "title": "ritm — app screens",
   "launch": {"view": "canvas"},
   "pages": [],
   "boards": {
-    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "Библиотека", "radius": 36, "is_interactive": true},
-    "Album.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Альбом", "radius": 36, "is_interactive": true},
-    "Player.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "Плеер", "radius": 36, "is_interactive": true},
-    "Disk.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Диск", "radius": 36, "is_interactive": true},
-    "Auth.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Вход", "radius": 36, "is_interactive": true},
-    "Foundations.dc.html": {"x": 2350, "y": 0, "w": 880, "h": 844, "title": "Основы: цвет, шрифт, компоненты"}
+    "Main.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "Library", "radius": 36, "is_interactive": true},
+    "Album.dc.html": {"x": 470, "y": 0, "w": 390, "h": 844, "title": "Album", "radius": 36, "is_interactive": true},
+    "Player.dc.html": {"x": 940, "y": 0, "w": 390, "h": 844, "title": "Player", "radius": 36, "is_interactive": true},
+    "Disk.dc.html": {"x": 1410, "y": 0, "w": 390, "h": 844, "title": "Disk", "radius": 36, "is_interactive": true},
+    "Auth.dc.html": {"x": 1880, "y": 0, "w": 390, "h": 844, "title": "Sign-in", "radius": 36, "is_interactive": true},
+    "Foundations.dc.html": {"x": 2350, "y": 0, "w": 880, "h": 844, "title": "Foundations: color, type, components"}
   },
   "order": ["Main.dc.html", "Album.dc.html", "Player.dc.html", "Disk.dc.html", "Auth.dc.html", "Foundations.dc.html"],
   "notes": {
-    "title": {"x": 0, "y": -300, "text": "ritm — экраны приложения", "kind": "title1", "maxW": 3230}
+    "title": {"x": 0, "y": -300, "text": "ritm — app screens", "kind": "title1", "maxW": 3230}
   },
   "designSystems": []
 }

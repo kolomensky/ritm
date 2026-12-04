@@ -31,7 +31,7 @@ class Track {
   String get id => file.path;
   String get albumKey => '$artist\u0000$album';
 
-  /// Формат для плашки в плеере: FLAC, MP3, ALAC…
+  /// Format for the badge in the player: FLAC, MP3, ALAC…
   String get format {
     final ext = p.extension(file.path).toLowerCase().replaceFirst('.', '');
     return switch (ext) { 'm4a' => 'M4A', '' => 'AUDIO', _ => ext.toUpperCase() };
@@ -52,7 +52,7 @@ class Album {
   Duration get duration => tracks.fold(Duration.zero, (sum, t) => sum + (t.duration ?? Duration.zero));
 }
 
-/// Локальная библиотека: файлы в приватной папке приложения + теги из метаданных.
+/// Local library: files in the app's private folder + tags from metadata.
 class LibraryStore extends ChangeNotifier {
   static const extensions = ['mp3', 'flac', 'm4a', 'aac', 'wav', 'alac'];
 
@@ -80,7 +80,7 @@ class LibraryStore extends ChangeNotifier {
 
   Future<Directory> _musicDirectory() async {
     final documents = await getApplicationDocumentsDirectory();
-    return Directory(p.join(documents.path, 'MusicONE'))..createSync(recursive: true);
+    return Directory(p.join(documents.path, 'ritm'))..createSync(recursive: true);
   }
 
   Future<void> load() async {
@@ -93,13 +93,13 @@ class LibraryStore extends ChangeNotifier {
       try {
         metadata = await MediaMetadata.read(file.path);
       } catch (_) {
-        // Файл без читаемых тегов всё равно показываем — по имени файла.
+        // A file without readable tags is still shown — by its file name.
       }
       tracks.add(Track(
         file: file,
         title: _nonempty(metadata?.title) ?? p.basenameWithoutExtension(file.path),
-        artist: _nonempty(metadata?.albumArtist) ?? _nonempty(metadata?.artist) ?? 'Неизвестный исполнитель',
-        album: _nonempty(metadata?.album) ?? 'Без альбома',
+        artist: _nonempty(metadata?.albumArtist) ?? _nonempty(metadata?.artist) ?? 'Unknown artist',
+        album: _nonempty(metadata?.album) ?? 'No album',
         sizeBytes: file.lengthSync(),
         artwork: metadata?.imageMetadata?.data,
         trackNumber: metadata?.trackNumber,
@@ -125,7 +125,7 @@ class LibraryStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Импорт из «Файлов». Возвращает число добавленных файлов.
+  /// Import from Files. Returns the number of files added.
   Future<int> importFromFiles() async {
     if (busy) return 0;
     busy = true;
@@ -150,7 +150,7 @@ class LibraryStore extends ChangeNotifier {
       }
       await load();
     } catch (e) {
-      error = 'Не удалось импортировать файлы: $e';
+      error = 'Could not import files: $e';
     } finally {
       busy = false;
       notifyListeners();
@@ -163,7 +163,7 @@ class LibraryStore extends ChangeNotifier {
       try {
         await track.file.delete();
       } catch (_) {
-        // Файла уже нет — библиотека всё равно перечитается ниже.
+        // The file is already gone — the library is reloaded below anyway.
       }
     }
     await load();
@@ -174,7 +174,7 @@ class LibraryStore extends ChangeNotifier {
 
 String formatBytes(int bytes) {
   const mb = 1024 * 1024;
-  if (bytes >= 1024 * mb) return '${(bytes / (1024 * mb)).toStringAsFixed(1).replaceAll('.', ',')} ГБ';
-  if (bytes >= mb) return '${(bytes / mb).round()} МБ';
-  return '${(bytes / 1024).ceil()} КБ';
+  if (bytes >= 1024 * mb) return '${(bytes / (1024 * mb)).toStringAsFixed(1)} GB';
+  if (bytes >= mb) return '${(bytes / mb).round()} MB';
+  return '${(bytes / 1024).ceil()} KB';
 }

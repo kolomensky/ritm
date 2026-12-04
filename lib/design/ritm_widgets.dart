@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ritm_theme.dart';
 
-/// Круглая кнопка 44 на Surface: поиск, назад, действия.
+/// Round 44 button on Surface: search, back, actions.
 class RitmCircleButton extends StatelessWidget {
   const RitmCircleButton({super.key, required this.icon, required this.label, this.onTap, this.filled = true, this.color, this.iconSize = 20, this.size = RitmSpace.tap});
   final IconData icon;
@@ -35,7 +35,7 @@ class RitmCircleButton extends StatelessWidget {
       );
 }
 
-/// Кнопка «играть/пауза» на градиенте бренда. Иконка белая.
+/// Play/pause button on the brand gradient. The icon is white.
 class RitmPlayButton extends StatelessWidget {
   const RitmPlayButton({super.key, required this.playing, required this.onTap, this.size = RitmSpace.tap});
   final bool playing;
@@ -45,7 +45,7 @@ class RitmPlayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
-        label: playing ? 'Пауза' : 'Играть',
+        label: playing ? 'Pause' : 'Play',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
@@ -59,7 +59,7 @@ class RitmPlayButton extends StatelessWidget {
       );
 }
 
-/// Кнопка-пилюля. primary — градиент и тёмный текст, иначе Elevated.
+/// Pill button. primary — gradient and dark text, otherwise Elevated.
 class RitmPillButton extends StatelessWidget {
   const RitmPillButton({super.key, required this.label, required this.onTap, this.icon, this.primary = false, this.height = 48});
   final String label;
@@ -102,7 +102,7 @@ class RitmPillButton extends StatelessWidget {
   }
 }
 
-/// Чип-переключатель: выбранный — светлый, остальные — Surface.
+/// Toggle chip: the selected one is light, the rest are Surface.
 class RitmChip extends StatelessWidget {
   const RitmChip({super.key, required this.label, required this.selected, required this.onTap});
   final String label;
@@ -128,8 +128,8 @@ class RitmChip extends StatelessWidget {
       );
 }
 
-/// Обложка. Если в тегах её нет — рисуем заглушку из макета: цветной фон и круг,
-/// цвета и смещение выбираются по названию, чтобы альбомы различались.
+/// Cover art. If the tags have none, draw the placeholder from the mockup: a colored background and a circle;
+/// colors and offset are picked from the title so albums look different.
 class RitmCover extends StatelessWidget {
   const RitmCover({super.key, required this.bytes, required this.seed, required this.size, this.radius});
   final Uint8List? bytes;
@@ -170,7 +170,7 @@ class RitmCover extends StatelessWidget {
   }
 }
 
-/// Шапка экрана: отступ под статус-бар и поля 20.
+/// Screen header: status bar inset and 20 margins.
 class RitmHeader extends StatelessWidget {
   const RitmHeader({super.key, required this.children, this.spacing = 10});
   final List<Widget> children;
@@ -192,9 +192,5 @@ String formatDuration(Duration d) {
   return h > 0 ? '$h:${m.toString().padLeft(2, '0')}:$ss' : '$m:$ss';
 }
 
-/// Русское склонение: plural(3, 'трек', 'трека', 'треков') → «3 трека».
-String plural(int n, String one, String few, String many) {
-  final n10 = n % 10, n100 = n % 100;
-  final word = (n10 == 1 && n100 != 11) ? one : (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) ? few : many;
-  return '$n $word';
-}
+/// English plural: plural(3, 'track') → "3 tracks".
+String plural(int n, String one) => n == 1 ? '$n $one' : '$n ${one}s';

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Палитра из design/Foundations.
+/// Palette from design/Foundations.
 abstract final class RitmColors {
   static const canvas = Color(0xFF100D10);
   static const surface = Color(0xFF1B171B);
@@ -11,14 +11,14 @@ abstract final class RitmColors {
   static const coral = Color(0xFFFF3D30);
   static const orange = Color(0xFFFF7818);
 
-  /// Тёмный текст на градиенте: белый мелкий текст на розовом не проходит по контрасту.
+  /// Dark text on the gradient: small white text on pink fails contrast.
   static const onGradient = Color(0xFF1A0508);
-  static const hairline = Color(0x0FFFFFFF); // 6% белого
-  static const border = Color(0x14FFFFFF); // 8% белого
+  static const hairline = Color(0x0FFFFFFF); // 6% white
+  static const border = Color(0x14FFFFFF); // 8% white
 
   static const gradient = [pink, coral, orange];
 
-  /// Градиент бренда 135°: только кнопка «играть», главный CTA и прогресс.
+  /// Brand gradient at 135°: only the play button, the primary CTA and progress.
   static const brandGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -28,7 +28,7 @@ abstract final class RitmColors {
   static const progressGradient = LinearGradient(colors: [pink, orange]);
 }
 
-/// Радиусы из design/Foundations.
+/// Radii from design/Foundations.
 abstract final class RitmRadii {
   static const miniCover = 10.0;
   static const cover = 14.0;
@@ -37,7 +37,7 @@ abstract final class RitmRadii {
   static const playerCover = 28.0;
 }
 
-/// Поля экрана 20, между карточками 14, зона касания не меньше 44.
+/// Screen margins 20, gap between cards 14, tap target at least 44.
 abstract final class RitmSpace {
   static const screen = 20.0;
   static const cards = 14.0;
@@ -69,22 +69,22 @@ abstract final class RitmText {
         color: color,
       );
 
-  /// Display · Unbounded 700 · 26/32 — заголовок экрана.
+  /// Display · Unbounded 700 · 26/32 — screen title.
   static final display = unbounded(26, 32, letterSpacing: -.8);
 
-  /// Title · Onest 700 · 18/24 — раздел, исполнитель.
+  /// Title · Onest 700 · 18/24 — section, artist.
   static final title = onest(18, 24, FontWeight.w700);
 
-  /// Body · Onest 500 · 15/20 — трек, строка списка.
+  /// Body · Onest 500 · 15/20 — track, list row.
   static final body = onest(15, 20, FontWeight.w500);
 
-  /// Onest 600 · 14/18 — название альбома, строка мини-плеера.
+  /// Onest 600 · 14/18 — album title, mini player row.
   static final label = onest(14, 18, FontWeight.w600);
 
-  /// Onest 400 · 14/18 — подзаголовок экрана.
+  /// Onest 400 · 14/18 — screen subtitle.
   static final subtitle = onest(14, 18, FontWeight.w400, color: RitmColors.textMuted);
 
-  /// Caption · Onest 400 · 12/16 — метаданные.
+  /// Caption · Onest 400 · 12/16 — metadata.
   static final caption = onest(12, 16, FontWeight.w400, color: RitmColors.textMuted);
 }
 
