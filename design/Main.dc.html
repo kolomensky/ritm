@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ritm — библиотека</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#FF7818}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #100D10; color: #F7F2F4; font-family: Onest, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<header style="padding: 60px 20px 0 20px; display: flex; align-items: center; gap: 10px">
+<img src="/_blob/01abc504a7d8abfe3df9307547084384" alt="" style="width: 32px; height: 32px; border-radius: 9px; object-fit: cover">
+<div style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; flex-grow: 1">ritm</div>
+<button aria-label="Поиск" style="width: 44px; height: 44px; border-radius: 999px; background: #1B171B; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F2F4" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+</button>
+<a href="Disk.dc.html" aria-label="Добавить музыку" style="width: 44px; height: 44px; border-radius: 999px; background: #1B171B; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F2F4" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+</a>
+</header>
+
+<div style="padding: 18px 20px 0 20px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 26px; line-height: 32px; letter-spacing: -0.8px">Твоя музыка</h1>
+<div style="font-size: 14px; line-height: 18px; color: #AAA1A6">48 треков · 6 альбомов · 412 МБ на iPhone</div>
+</div>
+
+<div style="padding: 16px 20px 0 20px; display: flex; gap: 8px">
+<button style="height: 36px; padding: 0 16px; border-radius: 999px; background: #F7F2F4; color: #100D10; font-size: 14px; font-weight: 600">Альбомы</button>
+<button style="height: 36px; padding: 0 16px; border-radius: 999px; background: #1B171B; color: #F7F2F4; font-size: 14px; font-weight: 500">Исполнители</button>
+<button style="height: 36px; padding: 0 16px; border-radius: 999px; background: #1B171B; color: #F7F2F4; font-size: 14px; font-weight: 500">Треки</button>
+</div>
+
+<main style="flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column">
+<sc-for list="{{ artists }}" as="artist" hint-placeholder-count="2">
+<section style="padding-top: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 0 20px; display: flex; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 700; flex-grow: 1">{{ artist.name }}</h2>
+<div style="font-size: 13px; color: #AAA1A6">{{ artist.count }}</div>
+</div>
+<div style="padding: 0 20px; display: flex; gap: 14px">
+<sc-for list="{{ artist.albums }}" as="al" hint-placeholder-count="3">
+<a href="Album.dc.html" style="width: 124px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="width: 124px; height: 124px; border-radius: 14px; margin-bottom: 6px; position: relative; overflow: hidden; background: {{ al.bg }}">
+<div style="position: absolute; width: 92px; height: 92px; border-radius: 999px; left: {{ al.x }}; top: {{ al.y }}; background: {{ al.fg }}"></div>
+</div>
+<div style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ al.title }}</div>
+<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">{{ al.meta }}</div>
+</a>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</main>
+
+<a href="Player.dc.html" style="margin: 0 12px 8px 12px; height: 60px; box-sizing: border-box; padding: 8px 8px 8px 8px; border-radius: 18px; background: #282127; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; position: relative; overflow: hidden">
+<div style="width: 44px; height: 44px; border-radius: 10px; background: #2B3A67; position: relative; overflow: hidden; flex-shrink: 0">
+<div style="position: absolute; width: 32px; height: 32px; border-radius: 999px; left: 20px; top: 18px; background: #F2C14E"></div>
+</div>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ночной трамвай</div>
+<div style="font-size: 12px; line-height: 16px; color: #AAA1A6">Северный ветер</div>
+</div>
+<div style="width: 44px; height: 44px; border-radius: 999px; background: linear-gradient(135deg, #FF174F, #FF3D30 55%, #FF7818); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+<svg role="img" aria-label="Пауза" width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+</div>
+<div style="position: absolute; left: 0; bottom: 0; height: 2px; width: 38%; background: #FF3D30"></div>
+</a>
+
+<nav aria-label="Разделы" style="height: 76px; box-sizing: border-box; padding: 8px 24px 20px 24px; border-top: 1px solid rgba(255,255,255,0.08); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FF7818; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M10 4v16M15 5l4 15"/></svg>
+Библиотека
+</a>
+<a href="Disk.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #AAA1A6; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1 0 8.5H7z"/></svg>
+Диск
+</a>
+<a href="Auth.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #AAA1A6; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.500 1.500 8 5"/></svg>
+Профиль
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+artists: [
+{ name: 'Северный ветер', count: '3 альбома', albums: [
+{ title: 'Ночной трамвай', meta: '2024 · 11 треков', bg: '#2B3A67', fg: '#F2C14E', x: '54px', y: '50px' },
+{ title: 'Письма с севера', meta: '2022 · 9 треков', bg: '#E8E1D5', fg: '#C8442B', x: '-28px', y: '16px' },
+{ title: 'Тихий час', meta: '2019 · 8 треков', bg: '#1F4D45', fg: '#9FD8C4', x: '16px', y: '-40px' }
+] },
+{ name: 'Мария Орлова', count: '3 альбома', albums: [
+{ title: 'Медленный свет', meta: '2025 · 10 треков', bg: '#5B2A86', fg: '#F29CB7', x: '16px', y: '62px' },
+{ title: 'Квартира № 7', meta: '2023 · 6 треков', bg: '#D9A441', fg: '#27221C', x: '60px', y: '-30px' },
+{ title: 'Живой звук', meta: '2021 · 4 трека', bg: '#27221C', fg: '#E4572E', x: '-36px', y: '56px' }
+] }
+]
+};
+}
+}
+</script>
+</body>
+</html>
