@@ -1,0 +1,14 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+build/
+ios/Pods/
+ios/.symlinks/
+.idea/
+*.iml
+
+# Локальные инструменты и кэш сборки
+work/
+.DS_Store
