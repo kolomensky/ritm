@@ -1,14 +1,22 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../design/ritm_theme.dart';
 import '../../design/ritm_widgets.dart';
 
 /// Sign-in (design/Auth). Yandex Disk comes in the second stage, so for now the button honestly says "soon".
 class AuthScreen extends StatelessWidget {
-  const AuthScreen({super.key, required this.onImport, required this.onConnectDisk, required this.importing});
+  const AuthScreen({super.key, required this.onImport, required this.onConnectDisk, required this.importing, this.openLink = _openInBrowser});
   final VoidCallback onImport;
   final VoidCallback onConnectDisk;
   final bool importing;
+
+  /// Opens the repository link; replaced in tests, where there is no browser.
+  final ValueChanged<Uri> openLink;
+
+  static final repository = Uri.parse('https://github.com/kolomensky/ritm');
+
+  static void _openInBrowser(Uri url) => launchUrl(url, mode: LaunchMode.externalApplication);
 
   static const _points = [
     (Icons.cloud_outlined, 'Your files from the disk — no subscriptions, no catalogs'),
@@ -52,6 +60,21 @@ class AuthScreen extends StatelessWidget {
                   RitmPillButton(label: 'Add from Files', height: 56, onTap: importing ? null : onImport),
                   const SizedBox(height: 18),
                   Text('ritm reads only the folders you choose. Sign-in goes through Yandex — the app never sees your password.', textAlign: TextAlign.center, style: RitmText.onest(12, 18, FontWeight.w400, color: RitmColors.textMuted)),
+                  const SizedBox(height: 20),
+                  Center(child: Text('Made by Evgeny Kolomensky', style: RitmText.onest(12, 18, FontWeight.w400, color: RitmColors.textMuted))),
+                  Center(
+                    child: Semantics(
+                      link: true,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => openLink(repository),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          child: Text('$repository', style: RitmText.onest(12, 18, FontWeight.w500, color: RitmColors.orange)),
+                        ),
+                      ),
+                    ),
+                  ),
                 ]),
               ),
             ),
