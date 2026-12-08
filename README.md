@@ -42,7 +42,7 @@ It is an MVP built in Flutter for iOS. See [Status](#status) for what works and 
 | Player | Queue | Profile |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/player.png" width="230" alt="Player"> | <img src="docs/screenshots/queue.png" width="230" alt="Queue"> | <img src="docs/screenshots/profile.png" width="230" alt="Profile"> |
-| Seek, shuffle, repeat, format badge | What plays next | Entry point for the planned Yandex Disk sign-in |
+| Seek, shuffle, repeat, format badge | What plays next | About the app and import from Files |
 
 The screenshots come from the iOS Simulator. The library in them is synthetic: generated test tones with made-up artists and albums.
 
@@ -53,7 +53,7 @@ The screenshots come from the iOS Simulator. The library in them is synthetic: g
 | Import from Files, local library, search | Works |
 | Playback, queue, shuffle, repeat | Works |
 | Background audio and lock-screen controls | Works in the simulator; needs validation on a physical iPhone |
-| Yandex Disk sign-in and downloads | Not implemented. The Disk and Profile screens are layout only and offer import from Files |
+| Yandex Disk sign-in and downloads | Not implemented. The Disk screen is layout only and is not shown in the app until it works |
 | Playlists, favorites, AirPlay output picker | Not implemented |
 
 Playback of each format, Bluetooth and AirPlay still need testing on a real device.
@@ -86,7 +86,7 @@ lib/
   features/
     library/                library store, library and album screens
     player/                 audio handler, player screen, mini player
-    disk/                   Disk tab (layout only)
+    disk/                   Disk screen (layout only, not shown in the app)
     auth/                   Profile tab (layout only)
 design/                     design sources (*.dc.html)
 ios/                        iOS runner project

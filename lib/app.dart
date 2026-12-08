@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'design/ritm_theme.dart';
 import 'design/ritm_widgets.dart';
 import 'features/auth/auth_screen.dart';
-import 'features/disk/disk_screen.dart';
 import 'features/library/library_screen.dart';
 import 'features/library/library_store.dart';
 import 'features/player/mini_player.dart';
@@ -24,7 +23,7 @@ class RitmApp extends StatelessWidget {
       );
 }
 
-/// Shell: three tabs, the mini player and the bottom navigation. The library has its own Navigator
+/// Shell: two tabs, the mini player and the bottom navigation. The library has its own Navigator
 /// so the album screen opens inside the tab and does not hide the mini player.
 class RitmShell extends StatefulWidget {
   const RitmShell({super.key, required this.handler});
@@ -91,8 +90,7 @@ class _RitmShellState extends State<RitmShell> {
                     key: _libraryNav,
                     onGenerateRoute: (_) => ritmPage((_) => LibraryScreen(store: _store, handler: widget.handler, onImport: _import)),
                   ),
-                  DiskScreen(onImport: _import, importing: _store.busy),
-                  AuthScreen(onImport: _import, importing: _store.busy, onConnectDisk: () => _toast('Yandex sign-in is coming in the next version')),
+                  AuthScreen(onImport: _import, importing: _store.busy),
                 ]),
               ),
               MiniPlayer(handler: widget.handler, store: _store, onOpen: () => Navigator.of(context).push(PlayerScreen.route(widget.handler, _store))),
@@ -110,7 +108,6 @@ class _BottomNav extends StatelessWidget {
 
   static const _items = [
     (Icons.library_music_outlined, 'Library'),
-    (Icons.cloud_outlined, 'Disk'),
     (Icons.person_outline_rounded, 'Profile'),
   ];
 

@@ -7,7 +7,7 @@ void main() {
     final opened = <Uri>[];
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
-        body: AuthScreen(onImport: () {}, onConnectDisk: () {}, importing: false, openLink: opened.add),
+        body: AuthScreen(onImport: () {}, importing: false, openLink: opened.add),
       ),
     ));
     return opened;
@@ -25,5 +25,12 @@ void main() {
     await tester.ensureVisible(link);
     await tester.tap(link);
     expect(opened, [Uri.parse('https://github.com/kolomensky/ritm')]);
+  });
+
+  testWidgets('offers only what works: import from Files, no Yandex Disk promises', (tester) async {
+    await pumpProfile(tester);
+    expect(find.text('Add from Files'), findsOneWidget);
+    expect(find.textContaining('Yandex'), findsNothing);
+    expect(find.textContaining('soon'), findsNothing);
   });
 }
